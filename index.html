@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeurAxis Therapeutics — Rare Neurological Disease</title>
+  <meta name="description" content="NeurAxis Therapeutics develops gene and RNA-based therapies for rare neurological diseases with no existing treatment options." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #06080F;
+      --ink-2: #1A1E2E;
+      --ink-3: #2E3348;
+      --mist: #F4F3EF;
+      --mist-2: #E8E6DF;
+      --accent: #3BFFC2;
+      --accent-dim: rgba(59,255,194,0.12);
+      --accent-mid: rgba(59,255,194,0.35);
+      --warm: #F2C97E;
+      --text-main: #F4F3EF;
+      --text-muted: rgba(244,243,239,0.5);
+      --text-dim: rgba(244,243,239,0.28);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ink);
+      color: var(--text-main);
+      font-family: 'Syne', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE TEXTURE ─────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      background-size: 256px 256px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    /* ─── NAV ───────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 4rem;
+      background: rgba(6,8,15,0.8);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(244,243,239,0.06);
+      transition: padding 0.3s;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text-main); }
+
+    .nav-cta {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 0.55rem 1.4rem;
+      border-radius: 2px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent);
+      color: var(--ink);
+    }
+
+    /* ─── HERO ──────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10rem 4rem 6rem;
+      overflow: hidden;
+    }
+
+    .hero-bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-bg-circle-1 {
+      width: 700px; height: 700px;
+      top: -200px; right: -150px;
+      background: radial-gradient(circle, rgba(59,255,194,0.07) 0%, transparent 70%);
+      animation: pulse 8s ease-in-out infinite;
+    }
+
+    .hero-bg-circle-2 {
+      width: 400px; height: 400px;
+      bottom: 0; left: 10%;
+      background: radial-gradient(circle, rgba(242,201,126,0.05) 0%, transparent 70%);
+      animation: pulse 12s ease-in-out infinite reverse;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.08); opacity: 0.7; }
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 7vw, 7rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      max-width: 820px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-title .warm { color: var(--warm); }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-top: 2rem;
+      line-height: 1.8;
+      font-weight: 400;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 3rem;
+      align-items: center;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--ink);
+      padding: 0.85rem 2.2rem;
+      border-radius: 2px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    .btn-ghost {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.2s;
+    }
+
+    .btn-ghost:hover { color: var(--text-main); }
+    .btn-ghost::after { content: '→'; }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 5rem;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(244,243,239,0.08);
+      opacity: 0;
+      animation: fadeUp 0.8s 1s forwards;
+    }
+
+    .hero-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: var(--text-main);
+      line-height: 1;
+    }
+
+    .hero-stat-num span { color: var(--accent); }
+
+    .hero-stat-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 0.4rem;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── SECTION COMMONS ───────────────── */
+    section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 4rem;
+    }
+
+    .section-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    /* ─── PROBLEM SECTION ───────────────── */
+    .problem {
+      padding: 8rem 0;
+      background: var(--ink-2);
+      border-top: 1px solid rgba(244,243,239,0.06);
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin-top: 4rem;
+    }
+
+    .problem-text p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.85;
+      margin-bottom: 1.4rem;
+      font-weight: 400;
+    }
+
+    .problem-text p strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .problem-cards {
+      display: grid;
+      gap: 1px;
+      background: rgba(244,243,239,0.06);
+      border: 1px solid rgba(244,243,239,0.06);
+    }
+
+    .problem-card {
+      background: var(--ink-2);
+      padding: 2rem;
+      transition: background 0.2s;
+    }
+
+    .problem-card:hover { background: var(--ink-3); }
+
+    .problem-card-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .problem-card-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── PIPELINE SECTION ──────────────── */
+    .pipeline {
+      padding: 8rem 0;
+    }
+
+    .pipeline-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 4rem;
+    }
+
+    .pipeline-items { display: grid; gap: 1px; background: rgba(244,243,239,0.06); }
+
+    .pipeline-item {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      align-items: center;
+      gap: 2rem;
+      padding: 2rem 2.5rem;
+      background: var(--ink);
+      transition: background 0.2s;
+      cursor: default;
+    }
+
+    .pipeline-item:hover { background: var(--ink-2); }
+
+    .pipeline-item-head {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 2rem;
+      padding: 1rem 2.5rem;
+      background: transparent;
+    }
+
+    .pipeline-col-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .pipeline-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.2rem;
+    }
+
+    .pipeline-indication {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .pipeline-modality {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .phase-bar {
+      display: flex;
+      gap: 3px;
+    }
+
+    .phase-dot {
+      width: 28px;
+      height: 6px;
+      border-radius: 1px;
+      background: rgba(244,243,239,0.1);
+    }
+
+    .phase-dot.active { background: var(--accent); }
+    .phase-dot.partial { background: var(--accent-mid); }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border-radius: 1px;
+    }
+
+    .status-pill.discovery { background: rgba(242,201,126,0.12); color: var(--warm); }
+    .status-pill.preclinical { background: rgba(59,255,194,0.1); color: var(--accent); }
+    .status-pill.phase1 { background: rgba(59,255,194,0.18); color: var(--accent); }
+
+    /* ─── APPROACH SECTION ──────────────── */
+    .approach {
+      padding: 8rem 0;
+      background: var(--ink-2);
+      border-top: 1px solid rgba(244,243,239,0.06);
+      border-bottom: 1px solid rgba(244,243,239,0.06);
+    }
+
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(244,243,239,0.06);
+      margin-top: 4rem;
+    }
+
+    .approach-card {
+      background: var(--ink-2);
+      padding: 3rem 2.5rem;
+      transition: background 0.2s;
+    }
+
+    .approach-card:hover { background: var(--ink-3); }
+
+    .approach-icon {
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(59,255,194,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    .approach-icon svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.5; }
+
+    .approach-card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .approach-card-text {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      font-weight: 400;
+    }
+
+    /* ─── WHY NOW SECTION ───────────────── */
+    .why-now {
+      padding: 8rem 0;
+      overflow: hidden;
+    }
+
+    .why-now-inner {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .why-now-left {
+      position: sticky;
+      top: 6rem;
+    }
+
+    .why-now-left p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-top: 1.5rem;
+    }
+
+    .why-list { display: grid; gap: 0; }
+
+    .why-item {
+      display: flex;
+      gap: 2rem;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid rgba(244,243,239,0.06);
+    }
+
+    .why-item:first-child { border-top: 1px solid rgba(244,243,239,0.06); }
+
+    .why-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: var(--text-dim);
+      flex-shrink: 0;
+      width: 2.5rem;
+    }
+
+    .why-content-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.6rem;
+      letter-spacing: 0.02em;
+    }
+
+    .why-content-text {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      font-weight: 400;
+    }
+
+    /* ─── TEAM SECTION ──────────────────── */
+    .team {
+      padding: 8rem 0;
+      background: var(--ink-2);
+      border-top: 1px solid rgba(244,243,239,0.06);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(244,243,239,0.06);
+      margin-top: 4rem;
+    }
+
+    .team-card {
+      background: var(--ink-2);
+      padding: 2.5rem 2rem;
+      transition: background 0.2s;
+    }
+
+    .team-card:hover { background: var(--ink-3); }
+
+    .team-avatar {
+      width: 64px;
+      height: 64px;
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .team-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.3rem;
+    }
+
+    .team-role {
+      font-size: 0.75rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .team-bio {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      font-weight: 400;
+    }
+
+    /* ─── CTA SECTION ───────────────────── */
+    .cta-section {
+      padding: 8rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 700px 400px at 50% 50%, rgba(59,255,194,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-section .section-title {
+      max-width: 680px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .cta-section p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto 3rem;
+      line-height: 1.8;
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* ─── FOOTER ────────────────────────── */
+    footer {
+      padding: 3rem 0;
+      border-top: 1px solid rgba(244,243,239,0.06);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .footer-logo span { color: var(--accent); }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--text-muted); }
+
+    .footer-copy {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    /* ─── MOBILE ────────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { padding: 8rem 1.5rem 4rem; }
+      .container { padding: 0 1.5rem; }
+      .problem-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .pipeline-item { grid-template-columns: 1fr 1fr; }
+      .pipeline-item-head { display: none; }
+      .approach-grid { grid-template-columns: 1fr; }
+      .why-now-inner { grid-template-columns: 1fr; }
+      .why-now-left { position: static; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .hero-stats { gap: 2rem; flex-wrap: wrap; }
+      .pipeline-item { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; gap: 1.5rem; text-align: center; }
+      .pipeline-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Neur<span>Axis</span></a>
+    <ul class="nav-links">
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#why-now">Why Now</a></li>
+      <li><a href="#team">Team</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Contact Us</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-circle hero-bg-circle-1"></div>
+    <div class="hero-bg-circle hero-bg-circle-2"></div>
+    <div class="container">
+      <p class="hero-eyebrow">Gene &amp; RNA Therapeutics · Rare Neurology</p>
+      <h1 class="hero-title">
+        Treatments for the <em>95%</em><br>
+        of rare diseases that<br>
+        have <span class="warm">none.</span>
+      </h1>
+      <p class="hero-sub">
+        NeurAxis Therapeutics develops precision gene and RNA-based therapies for rare neurological diseases — conditions where patients have waited decades without a single approved option.
+      </p>
+      <div class="hero-actions">
+        <a href="#pipeline" class="btn-primary">View Our Pipeline</a>
+        <a href="#approach" class="btn-ghost">Our approach</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">7,000<span>+</span></div>
+          <div class="hero-stat-label">Known rare diseases</div>
+        </div>
+        <div>
+          <div class="hero-stat-num"><span>~</span>5<span>%</span></div>
+          <div class="hero-stat-label">Have any approved treatment</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">400<span>M</span></div>
+          <div class="hero-stat-label">People affected worldwide</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">$687<span>B</span></div>
+          <div class="hero-stat-label">Orphan drug market by 2035</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="problem" id="problem">
+    <div class="container">
+      <p class="section-label">The Problem</p>
+      <h2 class="section-title">An urgent crisis<br>hiding in plain sight</h2>
+      <div class="problem-grid">
+        <div class="problem-text">
+          <p>
+            Rare neurological diseases — including <strong>Huntington's disease</strong>, rare muscular dystrophies, and lysosomal storage disorders — devastate patients and families. Yet for most, there is nothing a physician can prescribe to change the course of the disease.
+          </p>
+          <p>
+            The pharmaceutical industry has largely overlooked these conditions, concentrating capital on blockbuster markets. The result is a profound treatment gap affecting hundreds of millions of people globally, with essentially <strong>no competitive landscape</strong> for a focused entrant.
+          </p>
+          <p>
+            Regulatory frameworks in the US and EU now offer extraordinary incentives — orphan drug designation, 7-year market exclusivity, priority review vouchers, and reduced clinical trial requirements — making this the most structurally advantaged area in drug development today.
+          </p>
+        </div>
+        <div class="problem-cards">
+          <div class="problem-card">
+            <div class="problem-card-num">12.2%</div>
+            <div class="problem-card-label">Orphan drug market CAGR through 2035</div>
+          </div>
+          <div class="problem-card">
+            <div class="problem-card-num">7yr</div>
+            <div class="problem-card-label">US market exclusivity for orphan drugs</div>
+          </div>
+          <div class="problem-card">
+            <div class="problem-card-num">$243B</div>
+            <div class="problem-card-label">Global orphan drug market size in 2026</div>
+          </div>
+          <div class="problem-card">
+            <div class="problem-card-num">&lt;5</div>
+            <div class="problem-card-label">Approved disease-modifying therapies for rare neurological conditions</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIPELINE -->
+  <section class="pipeline" id="pipeline">
+    <div class="container">
+      <div class="pipeline-header">
+        <div>
+          <p class="section-label">Pipeline</p>
+          <h2 class="section-title">Our therapeutic programs</h2>
+        </div>
+      </div>
+      <div class="pipeline-item-head">
+        <span class="pipeline-col-label">Program / Indication</span>
+        <span class="pipeline-col-label">Modality</span>
+        <span class="pipeline-col-label">Stage</span>
+        <span class="pipeline-col-label">Status</span>
+      </div>
+      <div class="pipeline-items">
+        <div class="pipeline-item">
+          <div>
+            <div class="pipeline-name">NAX-001</div>
+            <div class="pipeline-indication">Huntington's Disease — CAG repeat suppression</div>
+          </div>
+          <div class="pipeline-modality">RNA Interference (RNAi)</div>
+          <div>
+            <div class="phase-bar">
+              <div class="phase-dot active"></div>
+              <div class="phase-dot active"></div>
+              <div class="phase-dot partial"></div>
+              <div class="phase-dot"></div>
+            </div>
+          </div>
+          <div><span class="status-pill phase1">Phase I Trials</span></div>
+        </div>
+        <div class="pipeline-item">
+          <div>
+            <div class="pipeline-name">NAX-002</div>
+            <div class="pipeline-indication">CLN3 Batten Disease — AAV9 gene replacement</div>
+          </div>
+          <div class="pipeline-modality">Gene Therapy (AAV)</div>
+          <div>
+            <div class="phase-bar">
+              <div class="phase-dot active"></div>
+              <div class="phase-dot active"></div>
+              <div class="phase-dot"></div>
+              <div class="phase-dot"></div>
+            </div>
+          </div>
+          <div><span class="status-pill preclinical">IND Filing</span></div>
+        </div>
+        <div class="pipeline-item">
+          <div>
+            <div class="pipeline-name">NAX-003</div>
+            <div class="pipeline-indication">Krabbe Disease — Enzyme replacement via CNS delivery</div>
+          </div>
+          <div class="pipeline-modality">Gene Therapy (AAVrh10)</div>
+          <div>
+            <div class="phase-bar">
+              <div class="phase-dot active"></div>
+              <div class="phase-dot partial"></div>
+              <div class="phase-dot"></div>
+              <div class="phase-dot"></div>
+            </div>
+          </div>
+          <div><span class="status-pill preclinical">Preclinical</span></div>
+        </div>
+        <div class="pipeline-item">
+          <div>
+            <div class="pipeline-name">NAX-004</div>
+            <div class="pipeline-indication">Spinal Muscular Atrophy Type III — splice modulation</div>
+          </div>
+          <div class="pipeline-modality">Antisense Oligonucleotide</div>
+          <div>
+            <div class="phase-bar">
+              <div class="phase-dot active"></div>
+              <div class="phase-dot"></div>
+              <div class="phase-dot"></div>
+              <div class="phase-dot"></div>
+            </div>
+          </div>
+          <div><span class="status-pill discovery">Discovery</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section class="approach" id="approach">
+    <div class="container">
+      <p class="section-label">Our Approach</p>
+      <h2 class="section-title">Science-first.<br>Patient-obsessed.</h2>
+      <div class="approach-grid">
+        <div class="approach-card">
+          <div class="approach-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
+          </div>
+          <div class="approach-card-title">Genetic precision</div>
+          <div class="approach-card-text">We target the root genetic cause of each disease — not downstream symptoms. Our RNAi and gene replacement platforms are designed to durably silence or correct disease-causing mutations at the molecular level.</div>
+        </div>
+        <div class="approach-card">
+          <div class="approach-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+          </div>
+          <div class="approach-card-title">CNS delivery innovation</div>
+          <div class="approach-card-text">Delivering therapies to the brain and spinal cord is the hardest problem in rare neurology. Our proprietary delivery engineering overcomes the blood-brain barrier through optimized AAV capsids and intrathecal administration protocols.</div>
+        </div>
+        <div class="approach-card">
+          <div class="approach-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="approach-card-title">Patient community partnership</div>
+          <div class="approach-card-text">We work directly with patient advocacy groups from Day 1. This accelerates patient recruitment, improves clinical endpoint design, and ensures our programs address what matters most to patients and caregivers.</div>
+        </div>
+        <div class="approach-card">
+          <div class="approach-icon">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="approach-card-title">Biomarker-driven trials</div>
+          <div class="approach-card-text">Rare disease trials are small by definition. We invest heavily in validated biomarkers and digital endpoints that let us demonstrate biological activity early — de-risking programs before large Phase III commitments.</div>
+        </div>
+        <div class="approach-card">
+          <div class="approach-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div class="approach-card-title">Platform, not one-off</div>
+          <div class="approach-card-text">Our modular delivery and regulatory infrastructure is built to support multiple programs simultaneously. Each approval strengthens the platform — reducing cost and time for subsequent indications across the rare neurology space.</div>
+        </div>
+        <div class="approach-card">
+          <div class="approach-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <div class="approach-card-title">Regulatory strategy</div>
+          <div class="approach-card-text">We pursue Orphan Drug Designation, Breakthrough Therapy, and Fast Track designations from Day 1. Our regulatory team has navigated 12 successful NDA and BLA submissions and understands how to build dossiers that survive FDA review.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY NOW -->
+  <section class="why-now" id="why-now">
+    <div class="container">
+      <div class="why-now-inner">
+        <div class="why-now-left">
+          <p class="section-label">Why Now</p>
+          <h2 class="section-title">The window is open</h2>
+          <p>A convergence of scientific, regulatory, and market forces makes this the defining moment for rare neurological drug development.</p>
+        </div>
+        <div class="why-list">
+          <div class="why-item">
+            <div class="why-num">01</div>
+            <div class="why-content">
+              <div class="why-content-title">Gene therapy platforms have matured</div>
+              <div class="why-content-text">AAV manufacturing, capsid engineering, and safety monitoring have advanced dramatically since the first gene therapy approvals. The scientific risk profile for CNS programs is at an all-time low, with multiple approved precedents in spinal muscular atrophy and other neurological conditions.</div>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">02</div>
+            <div class="why-content">
+              <div class="why-content-title">Big Pharma is distracted by obesity</div>
+              <div class="why-content-text">GLP-1 agonists have consumed the capital allocation attention of every major pharma company. Rare disease programs are being deprioritized, venture funding is shifting to large indications, and competitive pipelines in rare neurology are virtually empty — creating an extraordinary window for a focused entrant.</div>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">03</div>
+            <div class="why-content">
+              <div class="why-content-title">Regulatory incentives are at peak strength</div>
+              <div class="why-content-text">The Rare Pediatric Disease Priority Review Voucher program was reauthorized in early 2026. The Inflation Reduction Act's orphan drug exemptions were extended to multi-indication programs. The FDA's orphan drug office is better staffed and faster than at any point in its history.</div>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">04</div>
+            <div class="why-content">
+              <div class="why-content-title">Diagnosis rates are rising globally</div>
+              <div class="why-content-text">Next-generation sequencing is now available at under $500 per patient genome, enabling genetic diagnoses that were impossible a decade ago. Patient registries are expanding rapidly in Asia Pacific and Latin America, dramatically broadening the addressable population for orphan programs.</div>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">05</div>
+            <div class="why-content">
+              <div class="why-content-title">VC appetite for rare disease is returning</div>
+              <div class="why-content-text">After several lean years, institutional investors and venture capital firms are actively rebuilding rare disease portfolios. Recent acquisitions — BioMarin's $4.8B purchase of Amicus Therapeutics at a 10x forward revenue multiple — signal that the exit environment for orphan drug companies is robust and getting stronger.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team" id="team">
+    <div class="container">
+      <p class="section-label">Leadership</p>
+      <h2 class="section-title">Built by people who've<br>done this before</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">EK</div>
+          <div class="team-name">Dr. Elena Kaspersen</div>
+          <div class="team-role">CEO &amp; Co-Founder</div>
+          <div class="team-bio">Former SVP of Rare Disease at Sarepta Therapeutics. Led three successful Duchenne muscular dystrophy programs through FDA approval. PhD in molecular neuroscience from Johns Hopkins.</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">RN</div>
+          <div class="team-name">Dr. Rohan Nair</div>
+          <div class="team-role">CSO &amp; Co-Founder</div>
+          <div class="team-bio">Pioneered CNS AAV delivery at the Broad Institute for 11 years. Author of 40+ peer-reviewed publications on blood-brain barrier penetration. Holds 8 patents in gene delivery.</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">ML</div>
+          <div class="team-name">Marcus Leighton</div>
+          <div class="team-role">CFO</div>
+          <div class="team-bio">Previously CFO at Passage Bio and Prevail Therapeutics. Navigated two successful NASDAQ IPOs totaling $480M in proceeds. Former Goldman Sachs healthcare investment banking.</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">YC</div>
+          <div class="team-name">Dr. Yuki Cheng</div>
+          <div class="team-role">Chief Medical Officer</div>
+          <div class="team-bio">12 successful IND submissions across rare pediatric neurology. Former Medical Director at FDA's Office of Orphan Products Development. Board-certified child neurologist, Harvard Medical School.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <div class="container">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title">Partner with us to rewrite<br>what's <em>possible</em></h2>
+      <p>We are actively pursuing Series A funding and scientific partnerships. If you share our conviction that rare neurological diseases deserve better, we'd like to talk.</p>
+      <div class="cta-actions">
+        <a href="mailto:partnerships@neuraxis.com" class="btn-primary">Contact Us</a>
+        <a href="#pipeline" class="btn-ghost">View pipeline</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <a href="#" class="footer-logo">Neur<span>Axis</span> Therapeutics</a>
+        <ul class="footer-links">
+          <li><a href="#pipeline">Pipeline</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+        <p class="footer-copy">© 2026 NeurAxis Therapeutics, Inc.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Shrink nav on scroll
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.padding = window.scrollY > 60 ? '1rem 4rem' : '1.5rem 4rem';
+    });
+
+    // Intersection observer for subtle reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.problem-card, .approach-card, .team-card, .why-item, .pipeline-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
